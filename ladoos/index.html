@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="js/support.js"></script>
+<script src="js/game.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&subset=devanagari&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/game.css" />
+</helmet>
+<div style="position:fixed;inset:0;overflow:hidden;background:radial-gradient(circle at 50% 42%,#d99b3c,#b06f1d);font-family:'Baloo 2',system-ui,sans-serif;">
+  <div ref="{{ stageRef }}" style="position:absolute;left:50%;top:50%;width:1672px;height:941px;transform-origin:center center;transform:translate(-50%,-50%) scale(.5);touch-action:none;user-select:none;">
+
+    <img src="assets/bg.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;" />
+
+    <sc-if value="{{ showBoard }}">
+      <div style="position:absolute;inset:0;">
+
+        <div style="position:absolute;left:556px;top:16px;width:560px;min-height:88px;padding:10px 22px 18px;border-radius:26px;background:linear-gradient(180deg,#fff8e6,#f8e5b6);border:4px solid #e6c68d;box-shadow:0 5px 12px rgba(120,80,20,.2);text-align:center;animation:fadeDown 520ms 100ms ease-out both;display:flex;flex-direction:column;justify-content:center;">
+          <div style="font-size:42px;font-weight:800;color:#5a3410;line-height:1.1;letter-spacing:.5px;">{{ mission }}</div>
+          <div style="font-size:26px;font-weight:600;color:#8a6330;line-height:1.15;">{{ missionSub }}</div>
+        </div>
+
+        <div onPointerDown="{{ onMute }}" title="Sound" style="position:absolute;left:1478px;top:38px;width:84px;height:80px;border-radius:24px;background:linear-gradient(180deg,#fff8e6,#f3dfae);border:5px solid #fff8e8;box-shadow:0 5px 0 #d9b878,0 8px 12px rgba(90,40,10,.2);display:grid;place-items:center;cursor:pointer;" style-hover="filter:brightness(1.05);">{{ muteIcon }}</div>
+
+        <sc-if value="{{ showLeftChip }}" hint-placeholder-val="{{ true }}">
+          <div style="display:none;"></div>
+        </sc-if>
+
+        <div style="position:absolute;left:1300px;top:150px;height:58px;border-radius:30px;background:rgba(255,248,230,.92);border:4px solid #e6c68d;display:inline-flex;align-items:center;padding:0 12px 0 22px;gap:8px;white-space:nowrap;">
+          <span style="font-size:30px;font-weight:800;color:#5a3410;letter-spacing:1.5px;">TENS MADE</span>
+          <span style="min-width:62px;height:42px;padding:0 12px;border-radius:22px;background:#f4d79a;display:grid;place-items:center;font-size:30px;font-weight:800;color:#5a3410;">{{ tensCount }}</span>
+        </div>
+
+        <sc-if value="{{ packMode }}">
+          <div style="position:absolute;left:464px;top:250px;width:700px;height:342px;">
+            <div style="position:absolute;inset:0;border-radius:40px;background:linear-gradient(180deg,#f0b757,#e2a03f);border:10px solid #fbd98f;box-shadow:0 12px 0 #c9852b,0 18px 24px rgba(110,70,10,.24),inset 0 8px 20px rgba(255,238,190,.5);"></div>
+            <div style="position:absolute;left:22px;top:22px;right:22px;bottom:22px;border-radius:26px;background:linear-gradient(180deg,#e9a948,#f2be63);box-shadow:inset 0 6px 14px rgba(140,88,18,.35);"></div>
+            <div style="position:absolute;inset:0;">{{ slotNodes }}</div>
+            <sc-if value="{{ lidOn }}">
+              <div style="position:absolute;left:4px;top:0;right:4px;height:100%;border-radius:40px;transform-origin:top center;background:linear-gradient(180deg,#ffd066,#f0b23f 62%,#e09b2e);border:8px solid #fbd98f;box-shadow:0 16px 24px rgba(110,70,10,.32),inset 0 -10px 22px rgba(180,110,20,.25);animation:lidClose 700ms cubic-bezier(.5,0,.28,1) both;"></div>
+            </sc-if>
+          </div>
+          <sc-if value="{{ showCounter }}">
+            <div style="position:absolute;left:50%;top:150px;transform:translateX(-50%);width:240px;height:64px;border-radius:34px;background:rgba(255,248,230,.97);border:4px solid #e6c68d;display:grid;place-items:center;">
+              <span style="font-size:34px;font-weight:800;color:#5a3410;letter-spacing:1px;">{{ counterText }}</span>
+            </div>
+          </sc-if>
+        </sc-if>
+
+        <sc-if value="{{ matMode }}">
+          <div style="position:absolute;left:404px;top:216px;width:768px;height:264px;border-radius:34px;background:rgba(255,244,220,.5);border:5px dashed #e0b878;">
+            <div style="position:absolute;left:24px;top:-6px;font-size:26px;font-weight:800;color:#8a6330;letter-spacing:1.6px;background:#fdf0cf;padding:2px 14px;border-radius:16px;border:3px solid #e6c68d;transform:translateY(-50%);">TENS</div>
+          </div>
+          <div style="position:absolute;left:404px;top:504px;width:768px;height:212px;border-radius:34px;background:rgba(255,244,220,.5);border:5px dashed #e0b878;">
+            <div style="position:absolute;left:24px;top:-6px;font-size:26px;font-weight:800;color:#8a6330;letter-spacing:1.6px;background:#fdf0cf;padding:2px 14px;border-radius:16px;border:3px solid #e6c68d;transform:translateY(-50%);">ONES</div>
+          </div>
+          <div style="position:absolute;left:1244px;top:236px;width:390px;padding:18px 20px 22px;border-radius:32px;background:linear-gradient(180deg,#fff8e6,#f8e5b6);border:5px solid #e6c68d;box-shadow:0 8px 18px rgba(120,80,20,.2);text-align:center;">
+            <div style="font-size:26px;font-weight:700;color:#8a6330;letter-spacing:1.4px;">YOU MADE</div>
+            <div style="font-size:104px;font-weight:800;color:#ee3d6b;line-height:1;">{{ builtValue }}</div>
+            <div style="font-size:28px;font-weight:700;color:#5a3410;margin-top:4px;">{{ builtBreak }}</div>
+          </div>
+        </sc-if>
+
+        <div style="position:absolute;inset:0;">{{ sprites }}</div>
+
+        <sc-if value="{{ quizOptions }}">
+          <div style="position:absolute;left:404px;top:686px;width:768px;display:flex;gap:22px;justify-content:center;">{{ quizOptions }}</div>
+        </sc-if>
+
+        <sc-if value="{{ eqStrip }}">
+          <div style="position:absolute;left:462px;top:664px;width:704px;min-height:92px;border-radius:34px;background:linear-gradient(180deg,#fff8e6,#f6e0b0);border:5px solid #e6c68d;box-shadow:0 10px 22px rgba(120,80,20,.24);display:grid;place-items:center;text-align:center;padding:10px 20px;animation:popIn 420ms cubic-bezier(.34,1.4,.64,1) both;">{{ eqStrip }}</div>
+        </sc-if>
+
+        <sc-if value="{{ teachNote }}">
+          <div style="display:none;">{{ teachNote }}</div>
+        </sc-if>
+
+        <sc-if value="{{ caption }}">
+          <div style="display:none;"></div>
+        </sc-if>
+
+        <sc-if value="{{ confirmHome }}">
+          <div style="position:absolute;inset:0;z-index:95;background:rgba(90,52,16,.34);display:grid;place-items:center;animation:fadeIn 200ms both;">
+            <div style="width:580px;padding:34px 30px;border-radius:36px;background:linear-gradient(180deg,#fff8e6,#f8e5b6);border:6px solid #e6c68d;box-shadow:0 16px 30px rgba(90,52,16,.34);text-align:center;animation:popIn 300ms ease-out both;">
+              <div style="font-size:44px;font-weight:800;color:#5a3410;">Leave the factory?</div>
+              <div style="display:flex;gap:20px;justify-content:center;margin-top:26px;">
+                <div onPointerDown="{{ onStay }}" style="padding:14px 46px;border-radius:34px;background:linear-gradient(180deg,#8ed14e,#5aab24);border:5px solid #fdf3d8;box-shadow:0 6px 0 #3c7a12;font-size:36px;font-weight:800;color:#fff;cursor:pointer;">Keep playing</div>
+                <div onPointerDown="{{ onGoHome }}" style="padding:14px 46px;border-radius:34px;background:linear-gradient(180deg,#9a63ea,#7a3fd1);border:5px solid #fff8e8;box-shadow:0 6px 0 #5a1fa8;font-size:36px;font-weight:800;color:#fff;cursor:pointer;">Home</div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ recapPanel }}">
+      <div style="position:absolute;inset:0;z-index:90;display:grid;place-items:center;animation:fadeIn 300ms both;">
+        <img src="assets/bg.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;" />
+        <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,rgba(255,240,200,.5),rgba(170,110,26,.42));"></div>
+        <div style="position:relative;">{{ recapPanel }}</div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ confettiNodes }}">
+      <div style="position:absolute;inset:0;z-index:110;overflow:hidden;pointer-events:none;">{{ confettiNodes }}</div>
+    </sc-if>
+
+    <sc-if value="{{ tutorialPanel }}">
+      <div style="position:absolute;inset:0;z-index:100;">{{ tutorialPanel }}</div>
+    </sc-if>
+
+    <sc-if value="{{ flipping }}">
+      <div style="position:absolute;inset:0;z-index:80;perspective:2800px;pointer-events:none;">
+        <div style="position:absolute;inset:0;transform-origin:left center;animation:flipPage 980ms cubic-bezier(.65,0,.35,1) forwards;box-shadow:0 0 70px rgba(90,50,10,.4);">
+          <img src="assets/cover.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;" />
+          <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(80,44,8,0) 35%,rgba(80,44,8,.42));animation:flipShade 980ms ease-in-out forwards;"></div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ coverIdle }}" hint-placeholder-val="{{ true }}">
+      <div style="position:absolute;inset:0;z-index:82;">
+        <img src="assets/cover.jpg" alt="Ladoo Factory" style="position:absolute;inset:0;width:100%;height:100%;display:block;" />
+        <div onPointerDown="{{ onStart }}" style="position:absolute;left:646px;top:463px;width:384px;height:384px;display:grid;place-items:center;cursor:pointer;">
+          <img src="assets/startbtn.png" alt="Start" style="width:290px;height:auto;animation:pulse 1.6s ease-in-out infinite;filter:drop-shadow(0 12px 18px rgba(140,80,10,.32));" />
+        </div>
+      </div>
+    </sc-if>
+
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1672,&quot;height&quot;:941},&quot;language&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;English&quot;,&quot;Hindi&quot;],&quot;default&quot;:&quot;English&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Learning&quot;},&quot;voiceOn&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Learning&quot;},&quot;captions&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Learning&quot;},&quot;tutorial&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Learning&quot;},&quot;showCounter&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Learning&quot;},&quot;soundOn&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Game&quot;},&quot;dropAssist&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:40,&quot;min&quot;:0,&quot;max&quot;:120,&quot;step&quot;:10,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Game&quot;}}">
+const Base = window.LadooFactoryLogic(DCLogic, React);
+class Component extends Base {}
+</script>
+</body>
+</html>
