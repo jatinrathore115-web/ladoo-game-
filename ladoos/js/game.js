@@ -612,10 +612,15 @@ class Component extends DCLogic {
   };
 
   /* ---------- level end ---------- */
+  playWinningSound() {
+    if (this.mutedNow()) return;
+    if (!this.winAudio) this.winAudio = new Audio("sound/winning%20sound.mp3");
+    try { this.winAudio.currentTime = 0; this.winAudio.play().catch(() => {}); } catch (e) {}
+  }
   launchConfetti() {
     const burst = Date.now();
     this.setState({ confetti: burst });
-    this.sfx("celebration");
+    this.playWinningSound();
     this.later(2300, () => { if (this.state.confetti === burst) this.setState({ confetti: null }); });
   }
 
